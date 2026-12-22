@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بيت ياسين | مشروع عطية</title>
+<style>
+  :root { --lime: #c6ff00; --black: #0a0a0a; --gray: #161616; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: #eee; font-family: 'Segoe UI', Tahoma, sans-serif; overflow-x: hidden; }
+
+  /* spotlight that follows the mouse or finger */
+  #spot { position: fixed; inset: 0; pointer-events: none; z-index: 1;
+    background: radial-gradient(circle 220px at var(--x, 50%) var(--y, 50%), rgba(198,255,0,0.18), transparent 70%); }
+
+  header { position: relative; z-index: 2; min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; padding: 20px; }
+  .orb { width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #eaff7a, var(--lime) 60%, #6b8500);
+    box-shadow: 0 0 60px var(--lime), 0 0 120px rgba(198,255,0,0.4); animation: pulse 3s ease-in-out infinite; margin-bottom: 30px; }
+  @keyframes pulse { 0%,100% { transform: scale(1); box-shadow: 0 0 40px var(--lime); } 50% { transform: scale(1.12); box-shadow: 0 0 90px var(--lime), 0 0 160px rgba(198,255,0,0.5); } }
+  h1 { font-size: clamp(2.2rem, 7vw, 4.5rem); color: var(--lime); text-shadow: 0 0 25px rgba(198,255,0,0.6); }
+  .sub { margin-top: 14px; font-size: 1.3rem; color: #bbb; max-width: 600px; }
+  .btn { margin-top: 34px; padding: 14px 38px; background: transparent; color: var(--lime); border: 2px solid var(--lime);
+    border-radius: 40px; font-size: 1.1rem; cursor: pointer; transition: all .3s; }
+  .btn:hover, .btn:active { background: var(--lime); color: var(--black); box-shadow: 0 0 35px var(--lime); transform: scale(1.06); }
+
+  section { position: relative; z-index: 2; max-width: 1000px; margin: 0 auto; padding: 90px 20px; }
+  h2 { color: var(--lime); font-size: 2.2rem; margin-bottom: 30px; text-align: center; }
+  p.lead { font-size: 1.2rem; line-height: 2; color: #ccc; text-align: center; max-width: 750px; margin: 0 auto; }
+
+  /* scroll reveal */
+  .reveal { opacity: 0; transform: translateY(50px); transition: all .9s ease; }
+  .reveal.show { opacity: 1; transform: none; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 20px; }
+  .card { background: var(--gray); border: 1px solid #2a2a2a; border-radius: 18px; padding: 28px; cursor: pointer;
+    transition: all .35s; position: relative; overflow: hidden; }
+  .card:hover { border-color: var(--lime); transform: translateY(-8px); box-shadow: 0 0 30px rgba(198,255,0,0.35); }
+  .card.lit { background: var(--lime); color: var(--black); box-shadow: 0 0 60px var(--lime); }
+  .card.lit h3, .card.lit p { color: var(--black); }
+  .card .icon { font-size: 2.4rem; margin-bottom: 12px; }
+  .card h3 { color: var(--lime); margin-bottom: 10px; font-size: 1.4rem; transition: color .3s; }
+  .card p { color: #bbb; line-height: 1.8; transition: color .3s; }
+  .hint { text-align: center; color: #777; margin-top: 18px; font-size: .95rem; }
+
+  .wish .card { border-style: dashed; }
+
+  .timeline { border-right: 3px solid var(--lime); padding-right: 24px; margin-top: 20px; }
+  .step { margin-bottom: 28px; opacity: 0; transform: translateX(40px); transition: all .8s; }
+  .step.show { opacity: 1; transform: none; }
+  .step b { color: var(--lime); }
+
+  footer { position: relative; z-index: 2; text-align: center; padding: 50px 20px; color: #666; border-top: 1px solid #222; }
+  footer span { color: var(--lime); }
+</style>
+</head>
+<body>
+<div id="spot"></div>
+
+<header>
+  <div class="orb"></div>
+  <h1>بيت ياسين</h1>
+  <p class="sub">هنا مشروع <b style="color:var(--lime)">عطية</b>، مساعد ذكاء اصطناعي طلع من سبيكر عادي</p>
+  <button class="btn" onclick="document.getElementById('about').scrollIntoView()">اعرف المشروع</button>
+</header>
+
+<section id="about" class="reveal">
+  <h2>إيه هو مشروع عطية؟</h2>
+  <p class="lead">
+    أنا ياسين، حولت السبيكر بتاعي لمساعد ذكاء اصطناعي وسميته عطية.
+    اشتغلت عليه بمساعدة كلود، وبقى بيشتغل معايا على طول أول ما أفتح السبيكر.
+    ومن ساعتها وأنا بطوره خطوة خطوة.
+  </p>
+</section>
+
+<section class="reveal">
+  <h2>اللي عطية بيعمله دلوقتي</h2>
+  <div class="grid">
+    <div class="card"><div class="icon">🎙️</div><h3>بيسمعني على طول</h3><p>أول ما أفتح السبيكر، عطية يكون معايا من غير أي خطوة زيادة.</p></div>
+    <div class="card"><div class="icon">⏱️</div><h3>تايمر وتذكير</h3><p>بيظبط لي التايمر ويفكرني بالحاجات المهمة.</p></div>
+    <div class="card"><div class="icon">🌍</div><h3>ترجمة فورية</h3><p>بيترجم بين العربي والإنجليزي والفرنساوي وغيرهم.</p></div>
+    <div class="card"><div class="icon">🔎</div><h3>بحث على النت</h3><p>بيدور لي على أي معلومة وأنا بتكلم.</p></div>
+  </div>
+  <p class="hint">دوس على أي كارت وشوف الكشاف بينور إزاي</p>
+</section>
+
+<section class="reveal wish">
+  <h2>اللي نفسي يتطور فيه</h2>
+  <div class="grid">
+    <div class="card"><div class="icon">📱</div><h3>تحكم أكبر في الموبايل</h3><p>يفتح تطبيقات ويتصل ويبعت رسايل، حتى والموبايل مقفول.</p></div>
+    <div class="card"><div class="icon">📺</div><h3>التحكم في التلفزيون</h3><p>يشغل ويقفل ويغير القنوات بصوتي بس.</p></div>
+    <div class="card"><div class="icon">🏠</div><h3>تطبيق الهوم</h3><p>يتحكم في النور والتكييف وأجهزة البيت كلها.</p></div>
+    <div class="card"><div class="icon">👂</div><h3>يصحى بالنداء</h3><p>أندهله فيصحى لوحده من غير ما أفتح السبيكر.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>رحلة المشروع</h2>
+  <div class="timeline">
+    <div class="step"><b>الفكرة:</b> تحويل سبيكر عادي لمساعد ذكي.</div>
+    <div class="step"><b>التنفيذ:</b> ربطه بكلود وتسميته عطية.</div>
+    <div class="step"><b>النتيجة:</b> بيشتغل على طول أول ما أفتح السبيكر.</div>
+    <div class="step"><b>الجاي:</b> تحكم في الموبايل والتلفزيون والبيت.</div>
+  </div>
+</section>
+
+<footer>صُنع بحب في <span>بيت ياسين</span> · مشروع عطية</footer>
+
+<script>
+  // spotlight follows mouse and touch
+  const spot = document.getElementById('spot');
+  function move(x, y) { spot.style.setProperty('--x', x + 'px'); spot.style.setProperty('--y', y + 'px'); }
+  window.addEventListener('mousemove', e => move(e.clientX, e.clientY));
+  window.addEventListener('touchmove', e => move(e.touches[0].clientX, e.touches[0].clientY));
+
+  // click a card to light it up like a spotlight
+  document.querySelectorAll('.card').forEach(c => {
+    c.addEventListener('click', () => {
+      document.querySelectorAll('.card.lit').forEach(x => { if (x !== c) x.classList.remove('lit'); });
+      c.classList.toggle('lit');
+    });
+  });
+
+  // reveal on scroll
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('show'); });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.reveal, .step').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
